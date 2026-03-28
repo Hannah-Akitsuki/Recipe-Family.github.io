@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>我的 - 家传珍馐</title>
+    <script src="https://modao.cc/agent-py/static/source/js/tailwindcss.3.4.3.js"></script>
+    <script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.1.0.7.js"></script>
+    <style>
+        body { background-color: #F8F9FA; }
+        .app-container { width: 375px; height: 812px; margin: 20px auto; background: white; position: relative; overflow: hidden; border: 8px solid #333; border-radius: 40px; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .profile-header { background: linear-gradient(to bottom, #E2E8F0, #FFFFFF); }
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.2s;
+        }
+        .modal.show {
+            visibility: visible;
+            opacity: 1;
+        }
+        .modal-content {
+            background: white;
+            width: 300px;
+            border-radius: 32px;
+            padding: 20px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen">
+<div class="app-container flex flex-col">
+    <!-- Profile Header -->
+    <div class="profile-header px-8 pt-16 pb-8 text-center">
+        <div class="relative inline-block mb-4">
+            <img alt="Avatar" class="w-24 h-24 rounded-full border-4 border-white shadow-lg object-cover mx-auto" id="userAvatar" src="https://modao.cc/agent-py/media/generated_images/2026-03-28/0e4e92897406439e9cf4fb65b5d4f2b9.jpg"/>
+            <div class="absolute bottom-0 right-0 w-8 h-8 bg-amber-400 border-2 border-white rounded-full flex items-center justify-center">
+                <iconify-icon class="text-white" icon="solar:camera-bold" width="16"></iconify-icon>
+            </div>
+        </div>
+        <h2 class="text-2xl font-bold text-slate-800" id="username">王建国 (老王)</h2>
+        <p class="text-slate-500 text-sm mt-1">家族主厨 · 已传承 <span id="recipeCount">0</span> 道菜谱</p>
+        <div class="flex justify-center space-x-8 mt-6">
+            <div>
+                <span class="block text-xl font-bold text-slate-800">156</span>
+                <span class="text-xs text-slate-400">获赞</span>
+            </div>
+            <div class="border-x border-slate-200 px-8">
+                <span class="block text-xl font-bold text-slate-800" id="myRecipeCount">0</span>
+                <span class="text-xs text-slate-400">作品</span>
+            </div>
+            <div>
+                <span class="block text-xl font-bold text-slate-800" id="followCount">0</span>
+                <span class="text-xs text-slate-400">关注</span>
+            </div>
+        </div>
+    </div>
+    <div class="flex-1 overflow-y-auto hide-scrollbar px-6 pb-24">
+        <!-- Action Menu -->
+        <div class="grid grid-cols-2 gap-4 mb-8">
+            <a href="publish.html" class="flex flex-col items-center justify-center p-6 bg-slate-900 text-white rounded-[32px] shadow-lg active:scale-95 transition-all">
+                <iconify-icon class="text-amber-400 mb-2" icon="solar:add-square-bold-duotone" width="36"></iconify-icon>
+                <span class="font-bold text-lg">发布食谱</span>
+            </a>
+            <button id="favoritesBtn" class="flex flex-col items-center justify-center p-6 bg-white border border-slate-100 rounded-[32px] shadow-sm active:scale-95 transition-all">
+                <iconify-icon class="text-slate-400 mb-2" icon="solar:folder-favourite-bold-duotone" width="36"></iconify-icon>
+                <span class="font-bold text-lg text-slate-700">我的收藏</span>
+            </button>
+        </div>
+
+        <!-- 我的菜谱列表 -->
+        <div class="mt-2">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-xl font-bold text-slate-800">📝 我发布的菜谱</h3>
+                <span class="text-sm text-slate-400" id="myRecipeCountTip"></span>
+            </div>
+            <div id="myRecipesList" class="space-y-3">
+                <!-- 动态渲染我的菜谱 -->
+            </div>
+        </div>
+
+        <!-- List Menu -->
+        <div class="bg-white rounded-[32px] overflow-hidden border border-slate-50 shadow-sm mt-6">
+            <div class="p-5 flex items-center justify-between border-b border-slate-50">
+                <div class="flex items-center space-x-4">
+                    <iconify-icon class="text-indigo-500" icon="solar:book-bookmark-bold-duotone" width="24"></iconify-icon>
+                    <span class="text-lg font-medium text-slate-700">我的收藏</span>
+                </div>
+                <iconify-icon class="text-slate-300" icon="solar:alt-arrow-right-linear" width="20"></iconify-icon>
+            </div>
+            <div id="familyMemberMenu" class="p-5 flex items-center justify-between border-b border-slate-50 cursor-pointer active:bg-slate-50">
+                <div class="flex items-center space-x-4">
+                    <iconify-icon class="text-blue-500" icon="solar:users-group-two-rounded-bold-duotone" width="24"></iconify-icon>
+                    <span class="text-lg font-medium text-slate-700">家族成员</span>
+                </div>
+                <iconify-icon class="text-slate-300" icon="solar:alt-arrow-right-linear" width="20"></iconify-icon>
+            </div>
+            <div class="p-5 flex items-center justify-between border-b border-slate-50">
+                <div class="flex items-center space-x-4">
+                    <iconify-icon class="text-amber-500" icon="solar:medal-star-bold-duotone" width="24"></iconify-icon>
+                    <span class="text-lg font-medium text-slate-700">传承勋章</span>
+                </div>
+                <iconify-icon class="text-slate-300" icon="solar:alt-arrow-right-linear" width="20"></iconify-icon>
+            </div>
+            <div class="p-5 flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <iconify-icon class="text-slate-400" icon="solar:settings-bold-duotone" width="24"></iconify-icon>
+                    <span class="text-lg font-medium text-slate-700">系统设置</span>
+                </div>
+                <iconify-icon class="text-slate-300" icon="solar:alt-arrow-right-linear" width="20"></iconify-icon>
+            </div>
+        </div>
+        <button id="logoutBtn" class="w-full py-4 bg-red-50 text-red-600 rounded-2xl font-bold text-lg active:scale-95 transition-all mt-2">
+            退出登录
+        </button>
+    </div>
+    <!-- Bottom Navigation -->
+    <div class="absolute bottom-0 w-full h-20 bg-white border-t border-slate-100 flex items-center justify-around px-2 z-10">
+        <a class="flex flex-col items-center text-slate-400" href="index.html">
+            <iconify-icon icon="solar:home-2-linear" width="28"></iconify-icon>
+            <span class="text-xs mt-1">主页</span>
+        </a>
+        <a class="flex flex-col items-center text-slate-400" href="community.html">
+            <iconify-icon icon="solar:users-group-rounded-linear" width="28"></iconify-icon>
+            <span class="text-xs mt-1">社区</span>
+        </a>
+        <a class="flex flex-col items-center text-slate-400" href="health.html">
+            <iconify-icon icon="solar:heart-pulse-linear" width="28"></iconify-icon>
+            <span class="text-xs mt-1">健康</span>
+        </a>
+        <a class="flex flex-col items-center text-[#1A365D]" href="profile.html">
+            <iconify-icon icon="solar:user-circle-bold" width="28"></iconify-icon>
+            <span class="text-xs mt-1 font-bold">我的</span>
+        </a>
+    </div>
+</div>
+
+<!-- 家族成员模态框 -->
+<div id="familyModal" class="modal">
+    <div class="modal-content">
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="text-xl font-bold text-slate-800">👨‍👩‍👧‍👦 家族成员</h3>
+            <button id="closeModalBtn" class="text-slate-400"><iconify-icon icon="solar:close-circle-linear" width="24"></iconify-icon></button>
+        </div>
+        <div id="familyMembersList" class="space-y-3"></div>
+    </div>
+</div>
+
+<script>
+    // 获取当前用户
+    let currentUser = localStorage.getItem('currentUser');
+    if (!currentUser) {
+        window.location.href = 'login.html';
+    } else {
+        currentUser = JSON.parse(currentUser);
+    }
+    document.getElementById('username').innerHTML = `${currentUser.username} (老王)`;
+    if (currentUser.avatar) document.getElementById('userAvatar').src = currentUser.avatar;
+
+    // 获取全局菜谱数据
+    let globalRecipes = JSON.parse(localStorage.getItem('globalRecipes')) || [];
+    // 筛选当前用户的菜谱
+    let myRecipes = globalRecipes.filter(r => r.authorId === currentUser.id);
+
+    // 更新作品数量
+    function updateRecipeCounts() {
+        document.getElementById('myRecipeCount').innerText = myRecipes.length;
+        document.getElementById('recipeCount').innerText = myRecipes.length;
+        document.getElementById('myRecipeCountTip').innerText = `${myRecipes.length} 道`;
+    }
+
+    // 渲染我的菜谱列表
+    function renderMyRecipes() {
+        const container = document.getElementById('myRecipesList');
+        if (myRecipes.length === 0) {
+            container.innerHTML = '<div class="text-center py-6 text-slate-400 text-sm">暂无发布的菜谱，快去分享家族味道吧～</div>';
+            return;
+        }
+        container.innerHTML = myRecipes.map(recipe => `
+            <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100 flex" data-recipe-id="${recipe.id}">
+                <img src="${recipe.cover}" class="w-20 h-20 object-cover rounded-l-2xl" alt="${recipe.title}">
+                <div class="flex-1 p-3">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="font-bold text-slate-800">${recipe.title}</h3>
+                            <p class="text-xs text-slate-500 mt-1 line-clamp-1">${recipe.desc}</p>
+                        </div>
+                        <button class="delete-recipe-btn text-red-500 hover:text-red-700" data-id="${recipe.id}">
+                            <iconify-icon icon="solar:trash-bin-trash-linear" width="20"></iconify-icon>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+
+        // 绑定删除事件
+        document.querySelectorAll('.delete-recipe-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const recipeId = btn.dataset.id;
+                if (confirm('确定要删除这道菜谱吗？')) {
+                    globalRecipes = globalRecipes.filter(r => r.id !== recipeId);
+                    localStorage.setItem('globalRecipes', JSON.stringify(globalRecipes));
+                    myRecipes = globalRecipes.filter(r => r.authorId === currentUser.id);
+                    renderMyRecipes();
+                    updateRecipeCounts();
+                    alert('删除成功');
+                }
+            });
+        });
+    }
+
+    // 关注数量
+    let follows = JSON.parse(localStorage.getItem(`user_${currentUser.id}_follows`)) || [];
+    document.getElementById('followCount').innerText = follows.length;
+
+    // 退出登录
+    document.getElementById('logoutBtn').onclick = () => {
+        localStorage.removeItem('currentUser');
+        window.location.href = 'login.html';
+    };
+
+    // 我的收藏
+    document.getElementById('favoritesBtn').onclick = () => {
+        let favs = JSON.parse(localStorage.getItem(`user_${currentUser.id}_favorites`)) || [];
+        if (favs.length === 0) alert('暂无收藏的帖子');
+        else alert('您收藏的帖子ID：\n' + favs.join('\n'));
+    };
+
+    // 家族成员相关
+    let familyMembers = JSON.parse(localStorage.getItem('familyMembers')) || [
+        { id: "u1", name: "王建国", avatar: "https://modao.cc/agent-py/media/generated_images/2026-03-28/0e4e92897406439e9cf4fb65b5d4f2b9.jpg", role: "家主" },
+        { id: "u2", name: "王奶奶", avatar: "https://modao.cc/agent-py/media/generated_images/2026-03-28/5c16d8d5b5fa409a84c8f69213df4791.jpg", role: "传承人" },
+        { id: "u3", name: "李阿姨", avatar: "https://modao.cc/agent-py/media/generated_images/2026-03-28/73d3d2d2acae4effb49364162ef883e4.jpg", role: "私房菜高手" }
+    ];
+    localStorage.setItem('familyMembers', JSON.stringify(familyMembers));
+
+    const modal = document.getElementById('familyModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const familyMembersListDiv = document.getElementById('familyMembersList');
+
+    function openFamilyModal() {
+        const members = JSON.parse(localStorage.getItem('familyMembers')) || familyMembers;
+        familyMembersListDiv.innerHTML = members.map(member => `
+            <div class="flex items-center p-3 bg-slate-50 rounded-2xl cursor-pointer hover:bg-slate-100 transition family-member-item" data-author-id="${member.id}">
+                <img src="${member.avatar}" class="w-12 h-12 rounded-full object-cover mr-3">
+                <div class="flex-1">
+                    <div class="font-bold text-slate-800">${member.name}</div>
+                    <div class="text-xs text-slate-500">${member.role}</div>
+                </div>
+                <iconify-icon icon="solar:arrow-right-linear" width="20" class="text-slate-400"></iconify-icon>
+            </div>
+        `).join('');
+
+        document.querySelectorAll('.family-member-item').forEach(el => {
+            el.addEventListener('click', () => {
+                const authorId = el.dataset.authorId;
+                localStorage.setItem('pendingAuthorFilter', authorId);
+                window.location.href = 'index.html';
+            });
+        });
+        modal.classList.add('show');
+    }
+    function closeModal() { modal.classList.remove('show'); }
+    document.getElementById('familyMemberMenu').addEventListener('click', openFamilyModal);
+    closeModalBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+    // 初始化
+    renderMyRecipes();
+    updateRecipeCounts();
+</script>
+</body>
+</html>

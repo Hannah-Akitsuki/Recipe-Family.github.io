@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>发布菜谱 - 家传珍馐</title>
+    <script src="https://modao.cc/agent-py/static/source/js/tailwindcss.3.4.3.js"></script>
+    <script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.1.0.7.js"></script>
+    <style>
+        body { background-color: #F8F9FA; }
+        .app-container { width: 375px; height: 812px; margin: 20px auto; background: white; position: relative; overflow: hidden; border: 8px solid #333; border-radius: 40px; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen">
+<div class="app-container flex flex-col">
+    <div class="pt-12 px-6 pb-4 bg-white flex items-center justify-between border-b border-slate-100">
+        <a href="profile.html"><iconify-icon class="text-slate-600" icon="solar:alt-arrow-left-linear" width="28"></iconify-icon></a>
+        <span class="font-bold text-slate-800 text-lg">发布新菜谱</span>
+        <div style="width:28px"></div>
+    </div>
+    <div class="flex-1 overflow-y-auto hide-scrollbar p-6">
+        <div class="space-y-5">
+            <div>
+                <label class="block text-slate-700 font-medium mb-1">菜谱名称 *</label>
+                <input id="title" class="w-full bg-slate-100 rounded-2xl p-3" placeholder="例：外婆红烧肉">
+            </div>
+            <div>
+                <label class="block text-slate-700 font-medium mb-1">封面图片URL</label>
+                <input id="cover" class="w-full bg-slate-100 rounded-2xl p-3" placeholder="https://...">
+            </div>
+            <div>
+                <label class="block text-slate-700 font-medium mb-1">简短描述</label>
+                <input id="desc" class="w-full bg-slate-100 rounded-2xl p-3" placeholder="肥而不腻，家族秘传">
+            </div>
+            <div>
+                <label class="block text-slate-700 font-medium mb-1">分类</label>
+                <select id="category" class="w-full bg-slate-100 rounded-2xl p-3">
+                    <option>中餐</option>
+                    <option>西餐</option>
+                    <option>药膳</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-slate-700 font-medium mb-1">功效/特色</label>
+                <select id="effect" class="w-full bg-slate-100 rounded-2xl p-3">
+                    <option>滋补</option>
+                    <option>祛湿</option>
+                    <option>低脂</option>
+                    <option>健脾</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-slate-700 font-medium mb-1">制作步骤（换行分隔）</label>
+                <textarea id="steps" rows="5" class="w-full bg-slate-100 rounded-2xl p-3" placeholder="1. 焯水...&#10;2. 炒糖色..."></textarea>
+            </div>
+            <button id="submitBtn" class="w-full py-4 bg-slate-900 text-white rounded-2xl font-bold text-lg active:scale-95 transition-all">
+                发布菜谱
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 获取当前登录用户，若未登录则跳转登录页
+    let currentUser = localStorage.getItem('currentUser');
+    if (!currentUser) {
+        alert('请先登录');
+        window.location.href = 'login.html';
+    } else {
+        currentUser = JSON.parse(currentUser);
+    }
+
+    document.getElementById('submitBtn').onclick = () => {
+        let title = document.getElementById('title').value.trim();
+        if (!title) {
+            alert('请输入菜谱名称');
+            return;
+        }
+
+        let cover = document.getElementById('cover').value.trim();
+        if (!cover) cover = "https://modao.cc/agent-py/media/generated_images/2026-03-28/de974b62281a454691b3d1d5c142831b.jpg";
+
+        let desc = document.getElementById('desc').value.trim();
+        if (!desc) desc = "家传美味";
+
+        let category = document.getElementById('category').value;
+        let effect = document.getElementById('effect').value;
+        let steps = document.getElementById('steps').value;
+
+        let newRecipe = {
+            id: Date.now().toString(),
+            title: title,
+            cover: cover,
+            desc: desc,
+            category: category,
+            effect: effect,
+            cookTime: 30,
+            authorName: currentUser.username,
+            authorId: currentUser.id,
+            likes: 0,
+            steps: steps.split('\n').filter(s => s.trim())
+        };
+
+        let recipes = JSON.parse(localStorage.getItem('globalRecipes')) || [];
+        recipes.unshift(newRecipe);
+        localStorage.setItem('globalRecipes', JSON.stringify(recipes));
+
+        alert('发布成功！');
+        // 跳转到个人中心
+        window.location.href = 'profile.html';
+    };
+</script>
+</body>
+</html>

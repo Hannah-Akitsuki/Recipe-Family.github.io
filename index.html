@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>首页 - 家传珍馐</title>
+    <script src="https://modao.cc/agent-py/static/source/js/tailwindcss.3.4.3.js"></script>
+    <script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.1.0.7.js"></script>
+    <style>
+        body { background-color: #F3F4F6; }
+        .app-container { width: 375px; height: 812px; margin: 20px auto; background: white; position: relative; overflow: hidden; border: 8px solid #333; border-radius: 40px; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .nav-active { color: #1A365D; }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen">
+<div class="app-container flex flex-col">
+    <!-- Top Search Bar (原有不变) -->
+    <div class="px-6 pt-12 pb-4 bg-white">
+        <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center">
+                <span class="text-2xl font-bold text-slate-800">发现美味</span>
+                <span class="ml-2 px-2 py-0.5 bg-amber-100 text-amber-700 text-xs rounded-full">2026 仲春</span>
+            </div>
+            <iconify-icon class="text-slate-600" icon="solar:notification-lines-duotone" width="28"></iconify-icon>
+        </div>
+        <div class="relative">
+            <iconify-icon class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" icon="solar:magnifer-linear" width="24"></iconify-icon>
+            <input id="searchInput" class="w-full bg-slate-100 py-4 pl-12 pr-4 rounded-2xl text-lg focus:outline-none focus:ring-2 focus:ring-slate-200" placeholder="搜索菜名、食材、功效..." type="text"/>
+        </div>
+    </div>
+    <!-- Scrollable Content -->
+    <div class="flex-1 overflow-y-auto hide-scrollbar px-6 pb-24">
+        <!-- Featured Cards (原有不变) -->
+        <div class="mt-4">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-xl font-bold text-slate-800">热门推荐</h2>
+                <span class="text-sm text-slate-400">更多</span>
+            </div>
+            <div class="flex space-x-4 overflow-x-auto hide-scrollbar">
+                <!-- Card 1 -->
+                <a class="flex-shrink-0 w-64 rounded-3xl overflow-hidden shadow-md relative" href="recipe_detail.html">
+                    <img alt="Traditional Stewed Pork" class="w-full h-44 object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-03-28/de974b62281a454691b3d1d5c142831b.jpg"/>
+                    <div class="absolute bottom-0 w-full p-4 bg-gradient-to-t from-black/80 to-transparent text-white">
+                        <h3 class="text-lg font-bold">外婆家的红烧肉</h3>
+                        <p class="text-xs opacity-80">肥而不腻，家族秘传40年</p>
+                    </div>
+                    <div class="absolute top-4 right-4 bg-white/20 backdrop-blur-md px-3 py-1 rounded-full text-xs text-white">
+                        人气 1.2k
+                    </div>
+                </a>
+                <!-- Card 2 -->
+                <div class="flex-shrink-0 w-64 rounded-3xl overflow-hidden shadow-md relative">
+                    <img alt="Spring Soup" class="w-full h-44 object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-03-28/000327f06cfe4685b0ff915b43df4053.jpg"/>
+                    <div class="absolute bottom-0 w-full p-4 bg-gradient-to-t from-black/80 to-transparent text-white">
+                        <h3 class="text-lg font-bold">仲春清补腌笃鲜</h3>
+                        <p class="text-xs opacity-80">鲜嫩春笋与老蹄膀的邂逅</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Seasonal & Festive (原有不变) -->
+        <div class="mt-8 grid grid-cols-2 gap-4">
+            <div class="bg-blue-50 p-5 rounded-3xl border border-blue-100">
+                <iconify-icon class="text-blue-500 mb-2" icon="solar:leaf-bold-duotone" width="32"></iconify-icon>
+                <h3 class="text-lg font-bold text-slate-800">时令节气</h3>
+                <p class="text-sm text-slate-500 mt-1">春分宜食青</p>
+            </div>
+            <div class="bg-red-50 p-5 rounded-3xl border border-red-100">
+                <iconify-icon class="text-red-500 mb-2" icon="solar:fire-bold-duotone" width="32"></iconify-icon>
+                <h3 class="text-lg font-bold text-slate-800">节庆菜单</h3>
+                <p class="text-sm text-slate-500 mt-1">清明团圆宴</p>
+            </div>
+        </div>
+        <!-- Categories (功能分区，增加 data-cat 属性用于交互) -->
+        <div class="mt-8">
+            <h2 class="text-xl font-bold text-slate-800 mb-4">功能分区</h2>
+            <div class="grid grid-cols-4 gap-y-6" id="categoryGrid">
+                <div class="flex flex-col items-center category-item" data-cat="中餐">
+                    <div class="w-14 h-14 bg-orange-100 rounded-2xl flex items-center justify-center mb-2">
+                        <iconify-icon class="text-orange-600" icon="solar:chef-hat-minimalistic-linear" width="28"></iconify-icon>
+                    </div>
+                    <span class="text-sm font-medium">中餐传承</span>
+                </div>
+                <div class="flex flex-col items-center category-item" data-cat="西餐">
+                    <div class="w-14 h-14 bg-indigo-100 rounded-2xl flex items-center justify-center mb-2">
+                        <iconify-icon class="text-indigo-600" icon="solar:wineglass-triangle-linear" width="28"></iconify-icon>
+                    </div>
+                    <span class="text-sm font-medium">精致西餐</span>
+                </div>
+                <div class="flex flex-col items-center category-item" data-cat="祛湿">
+                    <div class="w-14 h-14 bg-green-100 rounded-2xl flex items-center justify-center mb-2">
+                        <iconify-icon class="text-green-600" icon="solar:water-sun-linear" width="28"></iconify-icon>
+                    </div>
+                    <span class="text-sm font-medium">祛湿养生</span>
+                </div>
+                <div class="flex flex-col items-center category-item" data-cat="药膳">
+                    <div class="w-14 h-14 bg-rose-100 rounded-2xl flex items-center justify-center mb-2">
+                        <iconify-icon class="text-rose-600" icon="solar:medical-kit-linear" width="28"></iconify-icon>
+                    </div>
+                    <span class="text-sm font-medium">药膳调理</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 家人推荐区域 -->
+        <div class="mt-8">
+            <h2 class="text-xl font-bold text-slate-800 mb-4">👨‍👩‍👧‍👦 家族味道传承人</h2>
+            <div class="flex space-x-4 overflow-x-auto hide-scrollbar" id="familyMembersList">
+                <!-- 动态渲染家人头像列表 -->
+            </div>
+        </div>
+
+        <!-- 菜谱展示区域（动态显示筛选结果） -->
+        <div class="mt-6" id="recipeListArea">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-xl font-bold text-slate-800" id="recipeListTitle">✨ 为你推荐</h2>
+                <span class="text-sm text-slate-400" id="recipeCount"></span>
+            </div>
+            <div id="recipeCards" class="space-y-4">
+                <!-- 动态菜谱卡片会在这里渲染 -->
+            </div>
+        </div>
+    </div>
+    <!-- AI Floating Button (原有不变) -->
+    <a class="absolute bottom-28 right-6 w-16 h-16 bg-slate-900 rounded-full flex items-center justify-center shadow-2xl z-20 active:scale-90 transition-transform" href="ai_chat.html">
+        <iconify-icon class="text-amber-400" icon="solar:magic-stick-3-bold-duotone" width="32"></iconify-icon>
+    </a>
+    <!-- Bottom Navigation (原有不变) -->
+    <div class="absolute bottom-0 w-full h-20 bg-white border-t border-slate-100 flex items-center justify-around px-2 z-10">
+        <a class="flex flex-col items-center nav-active" href="index.html">
+            <iconify-icon icon="solar:home-2-bold" width="28"></iconify-icon>
+            <span class="text-xs mt-1">主页</span>
+        </a>
+        <a class="flex flex-col items-center text-slate-400" href="community.html">
+            <iconify-icon icon="solar:users-group-rounded-linear" width="28"></iconify-icon>
+            <span class="text-xs mt-1">社区</span>
+        </a>
+        <a class="flex flex-col items-center text-slate-400" href="health.html">
+            <iconify-icon icon="solar:heart-pulse-linear" width="28"></iconify-icon>
+            <span class="text-xs mt-1">健康</span>
+        </a>
+        <a class="flex flex-col items-center text-slate-400" href="profile.html">
+            <iconify-icon icon="solar:user-circle-linear" width="28"></iconify-icon>
+            <span class="text-xs mt-1">我的</span>
+        </a>
+    </div>
+</div>
+
+<script>
+    // ---------- 全局菜谱数据（与发布页共享）----------
+    let globalRecipes = JSON.parse(localStorage.getItem('globalRecipes')) || [
+        {
+            id: "r1",
+            title: "外婆家的红烧肉",
+            cover: "https://modao.cc/agent-py/media/generated_images/2026-03-28/de974b62281a454691b3d1d5c142831b.jpg",
+            desc: "肥而不腻，家族秘传40年",
+            category: "中餐",
+            effect: "滋补",
+            authorName: "王建国",
+            authorId: "u1",
+            likes: 124
+        },
+        {
+            id: "r2",
+            title: "红豆薏米排骨汤",
+            cover: "https://modao.cc/agent-py/media/generated_images/2026-03-28/0d53a8d04cee475ca9a7716e20953a74.jpg",
+            desc: "健脾补肺，利湿除痹",
+            category: "药膳",
+            effect: "祛湿",
+            authorName: "王建国",
+            authorId: "u1",
+            likes: 342
+        },
+        {
+            id: "r3",
+            title: "清蒸鲈鱼",
+            cover: "https://modao.cc/agent-py/media/generated_images/2026-03-28/858672e55b1d4a95876f518130237e65.jpg",
+            desc: "鲜嫩低脂，控糖优选",
+            category: "中餐",
+            effect: "低脂",
+            authorName: "官方",
+            authorId: "sys",
+            likes: 567
+        },
+        {
+            id: "r4",
+            title: "春日荠菜豆腐汤",
+            cover: "https://modao.cc/agent-py/media/generated_images/2026-03-28/000327f06cfe4685b0ff915b43df4053.jpg",
+            desc: "时令鲜味，清润去燥",
+            category: "中餐",
+            effect: "清润",
+            authorName: "青禾食记",
+            authorId: "u3",
+            likes: 890
+        }
+    ];
+
+    // 保存到 localStorage 供其他页面使用
+    if (!localStorage.getItem('globalRecipes')) {
+        localStorage.setItem('globalRecipes', JSON.stringify(globalRecipes));
+    } else {
+        globalRecipes = JSON.parse(localStorage.getItem('globalRecipes'));
+    }
+
+    // 家人数据
+    let familyMembers = JSON.parse(localStorage.getItem('familyMembers')) || [
+        { id: "u1", name: "王建国", avatar: "https://modao.cc/agent-py/media/generated_images/2026-03-28/0e4e92897406439e9cf4fb65b5d4f2b9.jpg", role: "家主" },
+        { id: "u2", name: "王奶奶", avatar: "https://modao.cc/agent-py/media/generated_images/2026-03-28/5c16d8d5b5fa409a84c8f69213df4791.jpg", role: "传承人" },
+        { id: "u3", name: "李阿姨", avatar: "https://modao.cc/agent-py/media/generated_images/2026-03-28/73d3d2d2acae4effb49364162ef883e4.jpg", role: "私房菜高手" }
+    ];
+    localStorage.setItem('familyMembers', JSON.stringify(familyMembers));
+
+    // 当前筛选模式：{ type: 'all' | 'category' | 'author' | 'search', value: '' }
+    let currentFilter = { type: 'all', value: '' };
+
+    // 渲染菜谱卡片
+    function renderRecipes(recipes) {
+        const container = document.getElementById('recipeCards');
+        const countSpan = document.getElementById('recipeCount');
+        if (!recipes.length) {
+            container.innerHTML = '<div class="text-center py-8 text-slate-400 text-lg">暂无相关菜谱，试试其他关键词～</div>';
+            countSpan.innerText = '';
+            return;
+        }
+        countSpan.innerText = `${recipes.length} 道菜谱`;
+        container.innerHTML = recipes.map(recipe => `
+            <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100 flex">
+                <img src="${recipe.cover}" class="w-28 h-28 object-cover rounded-l-2xl" alt="${recipe.title}">
+                <div class="flex-1 p-3">
+                    <h3 class="font-bold text-slate-800 text-lg">${recipe.title}</h3>
+                    <p class="text-xs text-slate-500 mt-1 line-clamp-2">${recipe.desc}</p>
+                    <div class="flex items-center justify-between mt-2">
+                        <span class="text-xs text-amber-600">👨‍🍳 ${recipe.authorName}</span>
+                        <a href="recipe_detail.html?id=${recipe.id}" class="text-indigo-600 text-xs font-medium">查看详情 →</a>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    // 获取当前符合条件的菜谱
+    function getFilteredRecipes() {
+        let filtered = [...globalRecipes];
+        if (currentFilter.type === 'category') {
+            filtered = filtered.filter(r => r.category === currentFilter.value || r.effect === currentFilter.value);
+        } else if (currentFilter.type === 'author') {
+            filtered = filtered.filter(r => r.authorId === currentFilter.value);
+        } else if (currentFilter.type === 'search') {
+            const keyword = currentFilter.value.toLowerCase();
+            filtered = filtered.filter(r => 
+                r.title.toLowerCase().includes(keyword) || 
+                r.desc.toLowerCase().includes(keyword) ||
+                (r.effect && r.effect.toLowerCase().includes(keyword))
+            );
+        }
+        return filtered;
+    }
+
+    // 刷新菜谱展示
+    function refreshRecipeList() {
+        const filtered = getFilteredRecipes();
+        renderRecipes(filtered);
+        // 更新标题提示
+        const titleSpan = document.getElementById('recipeListTitle');
+        if (currentFilter.type === 'category') {
+            titleSpan.innerHTML = `📂 ${currentFilter.value} · 精选`;
+        } else if (currentFilter.type === 'author') {
+            const member = familyMembers.find(m => m.id === currentFilter.value);
+            titleSpan.innerHTML = `👨‍🍳 ${member ? member.name : '家人'} 的拿手菜`;
+        } else if (currentFilter.type === 'search') {
+            titleSpan.innerHTML = `🔍 “${currentFilter.value}” 的搜索结果`;
+        } else {
+            titleSpan.innerHTML = '✨ 为你推荐';
+        }
+    }
+
+    // 设置分类筛选
+    function filterByCategory(category) {
+        currentFilter = { type: 'category', value: category };
+        refreshRecipeList();
+    }
+
+    // 设置作者筛选
+    function filterByAuthor(authorId) {
+        currentFilter = { type: 'author', value: authorId };
+        refreshRecipeList();
+    }
+
+    // 搜索筛选
+    function searchRecipes(keyword) {
+        if (keyword.trim() === '') {
+            currentFilter = { type: 'all', value: '' };
+        } else {
+            currentFilter = { type: 'search', value: keyword.trim() };
+        }
+        refreshRecipeList();
+    }
+
+    // 初始化家人列表渲染
+    function renderFamilyMembers() {
+        const container = document.getElementById('familyMembersList');
+        container.innerHTML = familyMembers.map(member => `
+            <div class="flex flex-col items-center flex-shrink-0 cursor-pointer family-member" data-author-id="${member.id}">
+                <div class="w-16 h-16 rounded-full overflow-hidden border-2 border-amber-400 shadow-md">
+                    <img src="${member.avatar}" class="w-full h-full object-cover" alt="${member.name}">
+                </div>
+                <span class="text-sm font-medium mt-2 text-slate-700">${member.name}</span>
+                <span class="text-xs text-slate-400">${member.role}</span>
+            </div>
+        `).join('');
+
+        // 绑定家人点击事件
+        document.querySelectorAll('.family-member').forEach(el => {
+            el.addEventListener('click', () => {
+                const authorId = el.dataset.authorId;
+                filterByAuthor(authorId);
+            });
+        });
+    }
+
+    // 绑定搜索输入事件
+    const searchInput = document.getElementById('searchInput');
+    searchInput.addEventListener('input', (e) => {
+        searchRecipes(e.target.value);
+    });
+
+    // 绑定分类点击事件
+    document.querySelectorAll('.category-item').forEach((item) => {
+        item.addEventListener('click', () => {
+            const cat = item.dataset.cat;
+            if (cat) filterByCategory(cat);
+        });
+    });
+
+    // 页面加载时，检查是否有来自个人中心的待筛选作者（用于联动）
+    window.addEventListener('DOMContentLoaded', () => {
+        let pendingAuthor = localStorage.getItem('pendingAuthorFilter');
+        if (pendingAuthor) {
+            localStorage.removeItem('pendingAuthorFilter');
+            filterByAuthor(pendingAuthor);
+        } else {
+            // 默认显示所有菜谱
+            refreshRecipeList();
+        }
+        renderFamilyMembers();
+    });
+</script>
+</body>
+</html>

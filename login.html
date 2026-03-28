@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>登录 - 家传珍馐</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <style>
+        body { background: #F8FAFC; }
+        .phone-container { max-width: 375px; margin: auto; background: white; min-height: 100vh; border-radius: 44px; overflow: hidden; box-shadow: 0 20px 35px -10px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+    <div class="phone-container w-full">
+        <div class="bg-gradient-to-br from-slate-800 to-slate-900 p-8 flex flex-col items-center justify-between min-h-[100vh]">
+            <div class="text-center mt-12">
+                <div class="w-24 h-24 bg-white/10 rounded-3xl flex items-center justify-center mx-auto mb-5 backdrop-blur">
+                    <iconify-icon icon="solar:chef-hat-bold-duotone" class="text-amber-400" width="56"></iconify-icon>
+                </div>
+                <h1 class="text-3xl font-bold text-white">家传珍馐</h1>
+                <p class="text-slate-300 mt-2">守护家族每一份味道</p>
+            </div>
+            <div class="w-full mt-auto mb-12 space-y-4">
+                <div class="bg-white/10 rounded-2xl p-1 flex">
+                    <input type="text" id="loginUsername" placeholder="手机号/用户名" class="bg-transparent flex-1 p-3 text-white placeholder:text-slate-400 outline-none">
+                </div>
+                <div class="bg-white/10 rounded-2xl p-1 flex">
+                    <input type="password" id="loginPassword" placeholder="密码" class="bg-transparent flex-1 p-3 text-white placeholder:text-slate-400 outline-none">
+                </div>
+                <button id="doLoginBtn" class="w-full bg-amber-500 py-3 rounded-2xl font-bold text-slate-900 text-lg mt-4 active:scale-95 transition">登录</button>
+                <p class="text-center text-xs text-slate-400 mt-4">演示账号：王建国 / 123</p>
+            </div>
+        </div>
+    </div>
+    <script>
+        // 模拟用户库（确保有 id 和 username）
+        const users = [
+            { id: "u1", username: "王建国", avatar: "https://modao.cc/agent-py/media/generated_images/2026-03-28/0e4e92897406439e9cf4fb65b5d4f2b9.jpg", password: "123", role: "family_chef" }
+        ];
+        document.getElementById('doLoginBtn').onclick = () => {
+            const username = document.getElementById('loginUsername').value.trim() || "王建国";
+            const pwd = document.getElementById('loginPassword').value;
+            let user = users.find(u => u.username === username && u.password === pwd);
+            if (!user && username === "王建国" && pwd === "123") user = users[0];
+            if (!user) {
+                alert("账号或密码错误，默认账号：王建国 / 123");
+                return;
+            }
+            localStorage.setItem('currentUser', JSON.stringify(user));
+            // 初始化用户数据（如果不存在）
+            if (!localStorage.getItem(`user_${user.id}_follows`)) localStorage.setItem(`user_${user.id}_follows`, JSON.stringify([]));
+            if (!localStorage.getItem(`user_${user.id}_favorites`)) localStorage.setItem(`user_${user.id}_favorites`, JSON.stringify([]));
+            if (!localStorage.getItem(`user_${user.id}_health`)) localStorage.setItem(`user_${user.id}_health`, JSON.stringify({ weight: 68.5, height: 172, glucose: 5.4, caloriesHistory: [1820,1932,1701,1934,1890,2130,1850], meals: [] }));
+            window.location.href = "index.html";
+        };
+    </script>
+</body>
+</html>

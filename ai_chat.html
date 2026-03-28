@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI 智能推荐 - 家传珍馐</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.3.4.3.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.1.0.7.js"></script>
+<style>
+        body { background-color: #F1F5F9; }
+        .app-container { width: 375px; height: 812px; margin: 20px auto; background: #F8FAFC; position: relative; overflow: hidden; border: 8px solid #333; border-radius: 40px; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .chat-bubble-ai { border-radius: 24px 24px 24px 4px; }
+        .chat-bubble-user { border-radius: 24px 24px 4px 24px; }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen">
+<div class="app-container flex flex-col">
+<!-- Header -->
+<div class="pt-12 px-6 pb-4 bg-white flex items-center justify-between border-b border-slate-100 shadow-sm">
+<a href="index.html">
+<iconify-icon class="text-slate-600" icon="solar:alt-arrow-left-linear" width="28"></iconify-icon>
+</a>
+<div class="flex items-center space-x-2">
+<div class="w-8 h-8 bg-slate-900 rounded-full flex items-center justify-center">
+<iconify-icon class="text-amber-400" icon="solar:magic-stick-3-bold" width="20"></iconify-icon>
+</div>
+<span class="font-bold text-slate-800 text-lg">AI 味道管家</span>
+</div>
+<iconify-icon class="text-slate-600" icon="solar:menu-dots-linear" width="28"></iconify-icon>
+</div>
+<!-- Chat Content -->
+<div class="flex-1 overflow-y-auto hide-scrollbar p-6 space-y-6">
+<!-- AI Message -->
+<div class="flex items-start space-x-3">
+<div class="w-10 h-10 bg-slate-900 rounded-2xl flex-shrink-0 flex items-center justify-center">
+<iconify-icon class="text-amber-400" icon="solar:magic-stick-3-bold-duotone" width="24"></iconify-icon>
+</div>
+<div class="bg-white p-4 chat-bubble-ai shadow-sm border border-slate-100 max-w-[85%]">
+<p class="text-lg text-slate-700 leading-relaxed">
+                        您好，我是您的家族味道管家。
+                        <br/><br/>
+                        想吃点什么？或者告诉我现有的食材，我来帮您从家族食谱库或健康库中推荐最适合的方案。
+                    </p>
+</div>
+</div>
+<!-- User Message -->
+<div class="flex items-start justify-end space-x-3">
+<div class="bg-indigo-600 p-4 chat-bubble-user shadow-md max-w-[85%] text-white">
+<p class="text-lg leading-relaxed">
+                        最近天气潮湿，感觉身上重重的，有没有什么祛湿的家常菜推荐？
+                    </p>
+</div>
+<img alt="User" class="w-10 h-10 rounded-full object-cover flex-shrink-0" src="https://modao.cc/agent-py/media/generated_images/2026-03-28/0bb00aca55bd4fcb99e0ad54106d1157.jpg"/>
+</div>
+<!-- AI Message with Recommendation -->
+<div class="flex items-start space-x-3">
+<div class="w-10 h-10 bg-slate-900 rounded-2xl flex-shrink-0 flex items-center justify-center">
+<iconify-icon class="text-amber-400" icon="solar:magic-stick-3-bold-duotone" width="24"></iconify-icon>
+</div>
+<div class="bg-white p-5 chat-bubble-ai shadow-sm border border-slate-100 max-w-[85%]">
+<p class="text-lg text-slate-700 mb-4 font-medium">针对您的需求，为您找到以下祛湿良方：</p>
+<div class="bg-slate-50 rounded-2xl overflow-hidden border border-slate-100">
+<img alt="Recipe" class="w-full h-32 object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-03-28/0d53a8d04cee475ca9a7716e20953a74.jpg"/>
+<div class="p-3">
+<h4 class="font-bold text-slate-800">红豆薏米排骨汤</h4>
+<p class="text-sm text-slate-500 mt-1">健脾补肺，利湿除痹</p>
+<a class="block mt-3 text-center py-2 bg-slate-900 text-white rounded-xl text-sm" href="recipe_detail.html">查看详情</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Input Area -->
+<div class="p-6 bg-white border-t border-slate-100">
+<div class="flex space-x-3 mb-4 overflow-x-auto hide-scrollbar">
+<span class="px-4 py-2 bg-slate-100 rounded-full text-sm text-slate-600 whitespace-nowrap">降糖食谱</span>
+<span class="px-4 py-2 bg-slate-100 rounded-full text-sm text-slate-600 whitespace-nowrap">清肺润燥</span>
+<span class="px-4 py-2 bg-slate-100 rounded-full text-sm text-slate-600 whitespace-nowrap">宝宝辅食</span>
+<span class="px-4 py-2 bg-slate-100 rounded-full text-sm text-slate-600 whitespace-nowrap">快手家常</span>
+</div>
+<div class="flex items-center space-x-3">
+<div class="flex-1 relative">
+<input class="w-full bg-slate-100 py-4 pl-6 pr-12 rounded-2xl text-lg focus:outline-none" placeholder="语音或文字提问..." type="text"/>
+<iconify-icon class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400" icon="solar:microphone-bold-duotone" width="24"></iconify-icon>
+</div>
+<button class="w-14 h-14 bg-indigo-600 rounded-2xl flex items-center justify-center text-white shadow-lg">
+<iconify-icon icon="solar:send-bold" width="24"></iconify-icon>
+</button>
+</div>
+</div>
+</div>
+</body>
+</html>

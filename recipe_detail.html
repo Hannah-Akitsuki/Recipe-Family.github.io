@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>菜谱详情 - 家传珍馐</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.3.4.3.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.1.0.7.js"></script>
+<style>
+        body { background-color: #F8F9FA; }
+        .app-container { width: 375px; height: 812px; margin: 20px auto; background: white; position: relative; overflow: hidden; border: 8px solid #333; border-radius: 40px; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .video-container { position: relative; height: 260px; background: #000; }
+        .step-active { border-left: 4px solid #F59E0B; padding-left: 12px; }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen">
+<div class="app-container flex flex-col">
+<!-- Top Actions -->
+<div class="absolute top-12 left-0 right-0 px-6 z-20 flex justify-between">
+<a class="w-10 h-10 bg-black/30 backdrop-blur-md rounded-full flex items-center justify-center text-white" href="index.html">
+<iconify-icon icon="solar:alt-arrow-left-linear" width="24"></iconify-icon>
+</a>
+<div class="flex space-x-3">
+<button class="w-10 h-10 bg-black/30 backdrop-blur-md rounded-full flex items-center justify-center text-white">
+<iconify-icon icon="solar:star-linear" width="24"></iconify-icon>
+</button>
+<button class="w-10 h-10 bg-black/30 backdrop-blur-md rounded-full flex items-center justify-center text-white">
+<iconify-icon icon="solar:share-linear" width="24"></iconify-icon>
+</button>
+</div>
+</div>
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-y-auto hide-scrollbar pb-32">
+<!-- Video Player -->
+<div class="video-container">
+<img alt="Cooking Video" class="w-full h-full object-cover opacity-80" src="https://modao.cc/agent-py/media/generated_images/2026-03-28/837bbed73adf45b7b5b72716b3937660.jpg"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<iconify-icon class="text-white opacity-90" icon="solar:play-bold" width="64"></iconify-icon>
+</div>
+<!-- AI Subtitle -->
+<div class="absolute bottom-4 left-0 right-0 px-8 text-center">
+<div class="bg-black/60 backdrop-blur-sm p-3 rounded-xl">
+<p class="text-white text-base">“接下来将冰糖放入锅中，小火慢慢炒出糖色...”</p>
+<span class="text-amber-400 text-xs">AI 自动生成字幕</span>
+</div>
+</div>
+</div>
+<div class="p-6">
+<div class="flex items-center justify-between mb-2">
+<h1 class="text-2xl font-bold text-slate-800">外婆家的秘制红烧肉</h1>
+<span class="px-3 py-1 bg-amber-100 text-amber-700 text-xs font-bold rounded-full">家族绝学</span>
+</div>
+<div class="flex items-center space-x-4 text-slate-400 text-sm mb-6">
+<span class="flex items-center"><iconify-icon class="mr-1" icon="solar:clock-circle-linear"></iconify-icon> 45分钟</span>
+<span class="flex items-center"><iconify-icon class="mr-1 text-amber-400" icon="solar:star-bold"></iconify-icon> 4.9分</span>
+<span class="flex items-center"><iconify-icon class="mr-1" icon="solar:fire-linear"></iconify-icon> 高难度</span>
+</div>
+<!-- Tabs -->
+<div class="flex border-b border-slate-100 mb-6">
+<button class="flex-1 pb-3 text-lg font-bold border-b-2 border-slate-800">用料</button>
+<button class="flex-1 pb-3 text-lg font-bold text-slate-400">分步</button>
+<button class="flex-1 pb-3 text-lg font-bold text-slate-400">故事</button>
+</div>
+<!-- Materials -->
+<div class="space-y-4 mb-8">
+<div class="flex justify-between items-center py-2 border-b border-slate-50">
+<span class="text-lg text-slate-700 font-medium">五花肉</span>
+<span class="text-slate-500">500g</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-slate-50">
+<span class="text-lg text-slate-700 font-medium">单晶冰糖</span>
+<span class="text-slate-500">30g</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-slate-50">
+<span class="text-lg text-slate-700 font-medium">陈年老抽</span>
+<span class="text-slate-500">2勺</span>
+</div>
+</div>
+<!-- AI Recording Guide -->
+<div class="bg-indigo-50 p-6 rounded-3xl border border-indigo-100 mb-8">
+<h3 class="font-bold text-indigo-900 mb-2 flex items-center">
+<iconify-icon class="mr-2" icon="solar:videocamera-record-bold-duotone" width="24"></iconify-icon>
+                        AI 智能录制引导
+                    </h3>
+<p class="text-indigo-800/70 text-sm mb-4">开启引导，系统将自动提示您每个环节的拍摄重点。</p>
+<div class="grid grid-cols-3 gap-2">
+<div class="bg-white p-2 rounded-xl text-center shadow-sm">
+<span class="text-xs font-bold text-slate-700">1.备菜</span>
+</div>
+<div class="bg-indigo-600 p-2 rounded-xl text-center shadow-md">
+<span class="text-xs font-bold text-white">2.烹饪</span>
+</div>
+<div class="bg-white p-2 rounded-xl text-center shadow-sm">
+<span class="text-xs font-bold text-slate-700">3.出锅</span>
+</div>
+</div>
+</div>
+<!-- Steps -->
+<div class="space-y-8">
+<div class="step-active">
+<h4 class="text-xl font-bold text-slate-800 mb-2">第 1 步：焯水</h4>
+<p class="text-lg text-slate-600 leading-relaxed">肉切方块，冷水入锅，放入姜片、料酒。煮沸撇去浮沫，捞出洗净。这是去除腥味的关键。</p>
+<img alt="Step 1" class="w-full h-40 object-cover rounded-2xl mt-3" src="https://modao.cc/agent-py/media/generated_images/2026-03-28/0ef0e0d57dea4e92bfc203d4adb875f8.jpg"/>
+</div>
+<div>
+<h4 class="text-xl font-bold text-slate-400 mb-2">第 2 步：炒糖色</h4>
+<p class="text-lg text-slate-400 leading-relaxed italic">小火慢炒，观察糖液变琥珀色即可...</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Actions -->
+<div class="absolute bottom-0 w-full p-6 bg-white border-t border-slate-100 flex space-x-4">
+<button class="flex-1 py-4 bg-slate-100 text-slate-800 rounded-2xl font-bold flex items-center justify-center space-x-2 active:scale-95 transition-all">
+<iconify-icon icon="solar:qr-code-linear" width="24"></iconify-icon>
+<span>生成海报</span>
+</button>
+<button class="flex-[2] py-4 bg-slate-900 text-white rounded-2xl font-bold text-lg flex items-center justify-center space-x-2 active:scale-95 transition-all">
+<iconify-icon icon="solar:document-add-linear" width="24"></iconify-icon>
+<span>生成图文教程</span>
+</button>
+</div>
+</div>
+</body>
+</html>

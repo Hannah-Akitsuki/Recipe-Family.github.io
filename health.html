@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>健康管理 - 家传珍馐</title>
+    <script src="https://modao.cc/agent-py/static/source/js/tailwindcss.3.4.3.js"></script>
+    <script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.1.0.7.js"></script>
+    <script src="https://modao.cc/agent-py/static/source/js/echarts.min.5.4.3.js"></script>
+    <style>
+        body { background-color: #F8FAFC; }
+        .app-container { width: 375px; height: 812px; margin: 20px auto; background: white; position: relative; overflow: hidden; border: 8px solid #333; border-radius: 40px; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .health-card { background: linear-gradient(135deg, #2C3E50 0%, #34495E 100%); }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen">
+<div class="app-container flex flex-col">
+    <!-- Header -->
+    <div class="pt-12 px-6 pb-6 bg-white">
+        <h1 class="text-2xl font-bold text-slate-800">家族健康档案</h1>
+        <p class="text-slate-400 mt-1">2026年3月28日 状态记录</p>
+    </div>
+    <div class="flex-1 overflow-y-auto hide-scrollbar px-6 pb-24">
+        <!-- Summary Card -->
+        <div class="health-card rounded-[32px] p-6 text-white shadow-xl mb-6">
+            <div class="flex justify-between items-start mb-6">
+                <div>
+                    <p class="text-slate-300 text-sm">今日建议摄入</p>
+                    <h2 class="text-3xl font-bold" id="kcalTarget">1,850 <span class="text-base font-normal opacity-60">kcal</span></h2>
+                </div>
+                <div class="w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center">
+                    <iconify-icon class="text-amber-400" icon="solar:flame-bold-duotone" width="28"></iconify-icon>
+                </div>
+            </div>
+            <div class="space-y-4">
+                <div class="flex justify-between text-sm">
+                    <span>蛋白质 45g</span>
+                    <span>脂肪 30g</span>
+                    <span>碳水 120g</span>
+                </div>
+                <div class="h-2 bg-white/10 rounded-full overflow-hidden">
+                    <div class="h-full bg-amber-400 w-3/4"></div>
+                </div>
+            </div>
+        </div>
+        <!-- Stats Grid -->
+        <div class="grid grid-cols-2 gap-4 mb-6">
+            <div class="bg-white p-5 rounded-3xl shadow-sm border border-slate-100">
+                <p class="text-slate-400 text-sm mb-1">当前体重</p>
+                <div class="flex items-end space-x-1">
+                    <span class="text-2xl font-bold text-slate-800" id="weightVal">68.5</span>
+                    <span class="text-slate-400 text-xs mb-1">kg</span>
+                </div>
+                <div class="mt-2 text-xs text-green-500 flex items-center">
+                    <iconify-icon class="mr-1" icon="solar:arrow-right-up-linear"></iconify-icon> 较上周 -0.5kg
+                </div>
+            </div>
+            <div class="bg-white p-5 rounded-3xl shadow-sm border border-slate-100">
+                <p class="text-slate-400 text-sm mb-1">空腹血糖</p>
+                <div class="flex items-end space-x-1">
+                    <span class="text-2xl font-bold text-slate-800" id="glucoseVal">5.4</span>
+                    <span class="text-slate-400 text-xs mb-1">mmol/L</span>
+                </div>
+                <div class="mt-2 text-xs text-blue-500 bg-blue-50 px-2 py-0.5 rounded-full inline-block">
+                    数值正常
+                </div>
+            </div>
+        </div>
+        <!-- ECharts Chart -->
+        <div class="bg-white p-4 rounded-3xl shadow-sm border border-slate-100 mb-6">
+            <h3 class="text-lg font-bold text-slate-800 mb-4">卡路里趋势</h3>
+            <div class="w-full h-48" id="chart"></div>
+        </div>
+        <!-- Quick Entry -->
+        <button id="openMealDialog" class="w-full py-4 bg-slate-900 text-white rounded-2xl font-bold text-lg flex items-center justify-center space-x-2 active:scale-95 transition-all">
+            <iconify-icon icon="solar:add-circle-linear" width="24"></iconify-icon>
+            <span>录入饮食/身体数据</span>
+        </button>
+        <div class="mt-6 p-5 bg-amber-50 rounded-3xl border border-amber-100">
+            <div class="flex items-center space-x-2 mb-2 text-amber-800 font-bold">
+                <iconify-icon icon="solar:stars-bold-duotone" width="24"></iconify-icon>
+                <span>AI 饮食建议</span>
+            </div>
+            <p id="aiAdvice" class="text-amber-700/80 text-sm leading-relaxed italic">
+                “根据您的近期血糖波动，今日晚餐推荐‘清蒸鲈鱼’与‘白灼西兰花’，减少淀粉类摄入，可有效维持夜间血糖平稳。”
+            </p>
+        </div>
+    </div>
+    <!-- Bottom Navigation -->
+    <div class="absolute bottom-0 w-full h-20 bg-white border-t border-slate-100 flex items-center justify-around px-2 z-10">
+        <a class="flex flex-col items-center text-slate-400" href="index.html">
+            <iconify-icon icon="solar:home-2-linear" width="28"></iconify-icon>
+            <span class="text-xs mt-1">主页</span>
+        </a>
+        <a class="flex flex-col items-center text-slate-400" href="community.html">
+            <iconify-icon icon="solar:users-group-rounded-linear" width="28"></iconify-icon>
+            <span class="text-xs mt-1">社区</span>
+        </a>
+        <a class="flex flex-col items-center text-[#1A365D]" href="health.html">
+            <iconify-icon icon="solar:heart-pulse-bold" width="28"></iconify-icon>
+            <span class="text-xs mt-1 font-bold">健康</span>
+        </a>
+        <a class="flex flex-col items-center text-slate-400" href="profile.html">
+            <iconify-icon icon="solar:user-circle-linear" width="28"></iconify-icon>
+            <span class="text-xs mt-1">我的</span>
+        </a>
+    </div>
+</div>
+
+<script>
+    // 当前登录用户
+    let currentUser = JSON.parse(localStorage.getItem('currentUser')) || { id: "u1", username: "王建国" };
+    // 健康数据
+    let healthData = JSON.parse(localStorage.getItem(`user_${currentUser.id}_health`)) || {
+        weight: 68.5,
+        glucose: 5.4,
+        caloriesHistory: [1820, 1932, 1701, 1934, 1890, 2130, 1850],
+        meals: []   // 存储 { date, content, calories }
+    };
+
+    function saveHealth() {
+        localStorage.setItem(`user_${currentUser.id}_health`, JSON.stringify(healthData));
+    }
+
+    function updateUI() {
+        document.getElementById('weightVal').innerText = healthData.weight;
+        document.getElementById('glucoseVal').innerText = healthData.glucose;
+        // 更新图表
+        var chartDom = document.getElementById('chart');
+        var myChart = echarts.init(chartDom);
+        var option = {
+            grid: { left: '3%', right: '4%', bottom: '3%', top: '10%', containLabel: true },
+            xAxis: { type: 'category', data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], axisLine: { show: false }, axisTick: { show: false } },
+            yAxis: { type: 'value', axisLine: { show: false }, splitLine: { lineStyle: { type: 'dashed', color: '#f1f5f9' } } },
+            series: [{
+                data: healthData.caloriesHistory,
+                type: 'line',
+                smooth: true,
+                showSymbol: false,
+                color: '#fbbf24',
+                areaStyle: {
+                    color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                        { offset: 0, color: 'rgba(251, 191, 36, 0.4)' },
+                        { offset: 1, color: 'rgba(251, 191, 36, 0)' }
+                    ])
+                },
+                lineStyle: { width: 4 }
+            }]
+        };
+        myChart.setOption(option);
+
+        // 更新AI建议
+        let advice = '';
+        if (healthData.glucose > 6.1) advice = '血糖偏高，建议减少精制碳水，增加膳食纤维。';
+        else if (healthData.weight > 75) advice = '体重偏重，推荐低脂菜谱，适当运动。';
+        else advice = '指标良好，继续保持均衡饮食。';
+        document.getElementById('aiAdvice').innerHTML = `“${advice} 今日推荐：清蒸鲈鱼、蒜蓉西兰花。”`;
+    }
+
+    // 录入饮食弹窗
+    document.getElementById('openMealDialog').onclick = () => {
+        let mealType = prompt('选择餐次：早餐/午餐/晚餐/加餐', '午餐');
+        if (!mealType) return;
+        let food = prompt('吃了什么？（例如：红烧肉 200g, 米饭 1碗）');
+        if (!food) return;
+        let calories = prompt('估算卡路里（kcal）', '500');
+        if (calories && !isNaN(calories)) {
+            let newMeal = {
+                date: new Date().toLocaleDateString(),
+                type: mealType,
+                content: food,
+                calories: parseInt(calories)
+            };
+            healthData.meals.push(newMeal);
+            // 更新今日卡路里（模拟将今日摄入加入趋势最后一天）
+            let todayIndex = 6; // 周日
+            let todayCal = healthData.caloriesHistory[todayIndex] + parseInt(calories);
+            healthData.caloriesHistory[todayIndex] = todayCal;
+            saveHealth();
+            updateUI();
+            alert('饮食已记录！');
+        } else {
+            alert('请输入有效卡路里数值');
+        }
+    };
+
+    updateUI();
+</script>
+</body>
+</html>

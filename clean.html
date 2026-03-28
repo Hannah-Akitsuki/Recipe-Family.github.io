@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>清理数据 - 家传珍馐</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+    <div class="bg-white p-8 rounded-2xl shadow-lg max-w-md text-center">
+        <iconify-icon icon="solar:trash-bin-trash-bold" width="48" class="text-red-500 mx-auto mb-4"></iconify-icon>
+        <h1 class="text-2xl font-bold mb-4">清理无效菜谱</h1>
+        <p class="text-gray-600 mb-6">点击下方按钮将删除所有没有作者ID的测试菜品，保留正常发布的菜谱。</p>
+        <button id="cleanBtn" class="bg-red-500 text-white px-6 py-3 rounded-xl font-bold hover:bg-red-600 transition">立即清理</button>
+        <p id="result" class="mt-4 text-sm text-gray-500"></p>
+    </div>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script>
+        document.getElementById('cleanBtn').onclick = () => {
+            // 获取当前登录用户
+            let currentUser = JSON.parse(localStorage.getItem('currentUser')) || { id: "u1", username: "王建国" };
+            // 获取所有菜谱
+            let recipes = JSON.parse(localStorage.getItem('globalRecipes')) || [];
+            let originalCount = recipes.length;
+            
+            // 过滤：只保留有效的菜谱（有 authorId 且 authorId 是当前用户或官方标识）
+            let validRecipes = recipes.filter(r => {
+                // 保留有 authorId 的，并且 authorId 是当前用户或者官方（sys）
+                if (r.authorId && (r.authorId === currentUser.id || r.authorId === 'sys')) {
+                    return true;
+                }
+                // 如果没有 authorId 但 id 是默认的初始菜品，也保留（避免丢失初始示例）
+                const defaultIds = ['r1', 'r2', 'r3', 'r4'];
+                if (defaultIds.includes(r.id)) {
+                    // 给它们补上 authorId 为官方
+                    r.authorId = 'sys';
+                    r.authorName = '官方';
+                    return true;
+                }
+                return false;
+            });
+            
+            // 保存清理后的数据
+            localStorage.setItem('globalRecipes', JSON.stringify(validRecipes));
+            
+            let removed = originalCount - validRecipes.length;
+            document.getElementById('result').innerHTML = `✅ 清理完成！<br>共删除 ${removed} 条无效菜谱，剩余 ${validRecipes.length} 条。`;
+            document.getElementById('cleanBtn').disabled = true;
+            document.getElementById('cleanBtn').classList.add('opacity-50', 'cursor-not-allowed');
+            
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 2000);
+        };
+    </script>
+</body>
+</html>

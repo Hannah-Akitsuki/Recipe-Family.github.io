@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>社区 - 家传珍馐</title>
+    <script src="https://modao.cc/agent-py/static/source/js/tailwindcss.3.4.3.js"></script>
+    <script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.1.0.7.js"></script>
+    <style>
+        body { background-color: #F3F4F6; }
+        .app-container { width: 375px; height: 812px; margin: 20px auto; background: white; position: relative; overflow: hidden; border: 8px solid #333; border-radius: 40px; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen">
+<div class="app-container flex flex-col">
+    <!-- Tabs -->
+    <div class="pt-12 px-6 pb-2 bg-white flex items-center justify-between">
+        <div class="flex space-x-6">
+            <button class="text-2xl font-bold text-slate-900 border-b-4 border-amber-400 pb-1">关注</button>
+            <button class="text-2xl font-bold text-slate-400 pb-1">广场</button>
+        </div>
+        <iconify-icon class="text-slate-600" icon="solar:camera-linear" width="28"></iconify-icon>
+    </div>
+    <!-- Feed List -->
+    <div class="flex-1 overflow-y-auto hide-scrollbar bg-slate-50 pt-2 pb-24" id="feedContainer">
+        <!-- 帖子会动态渲染，但保留原有结构作为模板 -->
+    </div>
+    <!-- Bottom Navigation -->
+    <div class="absolute bottom-0 w-full h-20 bg-white border-t border-slate-100 flex items-center justify-around px-2 z-10">
+        <a class="flex flex-col items-center text-slate-400" href="index.html">
+            <iconify-icon icon="solar:home-2-linear" width="28"></iconify-icon>
+            <span class="text-xs mt-1">主页</span>
+        </a>
+        <a class="flex flex-col items-center text-[#1A365D]" href="community.html">
+            <iconify-icon icon="solar:users-group-rounded-bold" width="28"></iconify-icon>
+            <span class="text-xs mt-1 font-bold">社区</span>
+        </a>
+        <a class="flex flex-col items-center text-slate-400" href="health.html">
+            <iconify-icon icon="solar:heart-pulse-linear" width="28"></iconify-icon>
+            <span class="text-xs mt-1">健康</span>
+        </a>
+        <a class="flex flex-col items-center text-slate-400" href="profile.html">
+            <iconify-icon icon="solar:user-circle-linear" width="28"></iconify-icon>
+            <span class="text-xs mt-1">我的</span>
+        </a>
+    </div>
+</div>
+
+<script>
+    // ---------- 当前登录用户 ----------
+    let currentUser = JSON.parse(localStorage.getItem('currentUser')) || { id: "u1", username: "王建国" };
+    // 模拟帖子数据（完全保留原始内容）
+    let posts = [
+        {
+            id: "p1",
+            userId: "u2",
+            userName: "老周爱下厨",
+            avatar: "https://modao.cc/agent-py/media/generated_images/2026-03-28/5c16d8d5b5fa409a84c8f69213df4791.jpg",
+            location: "上海",
+            time: "2小时前",
+            content: "今天尝试了复刻奶奶留下的《桃花酥》秘方，虽然卖相还没到位，但味道已经八九不离十了。#家族味道 #非遗美食",
+            images: [
+                "https://modao.cc/agent-py/media/generated_images/2026-03-28/73d3d2d2acae4effb49364162ef883e4.jpg",
+                "https://modao.cc/agent-py/media/generated_images/2026-03-28/14b8a39ec454484ca20162e5ff738c6e.jpg"
+            ],
+            likes: 456,
+            likedBy: []   // 存储已点赞的用户id
+        },
+        {
+            id: "p2",
+            userId: "u3",
+            userName: "青禾食记",
+            avatar: "https://modao.cc/agent-py/media/generated_images/2026-03-28/5c16d8d5b5fa409a84c8f69213df4791.jpg",
+            location: "杭州",
+            time: "昨天",
+            content: "春分时节，一碗简单的荠菜豆腐汤，是全家最期待的味道。",
+            images: [
+                "https://modao.cc/agent-py/media/generated_images/2026-03-28/858672e55b1d4a95876f518130237e65.jpg"
+            ],
+            likes: 1200,
+            likedBy: []
+        }
+    ];
+
+    // 关注列表 (存储用户id)
+    let follows = JSON.parse(localStorage.getItem(`user_${currentUser.id}_follows`)) || [];
+    // 收藏列表 (存储帖子id)
+    let favorites = JSON.parse(localStorage.getItem(`user_${currentUser.id}_favorites`)) || [];
+
+    // 保存数据
+    function saveFollows() {
+        localStorage.setItem(`user_${currentUser.id}_follows`, JSON.stringify(follows));
+    }
+    function saveFavorites() {
+        localStorage.setItem(`user_${currentUser.id}_favorites`, JSON.stringify(favorites));
+    }
+
+    // 渲染所有帖子
+    function renderPosts() {
+        const container = document.getElementById('feedContainer');
+        container.innerHTML = posts.map(post => {
+            const isFollowed = follows.includes(post.userId);
+            const isLiked = post.likedBy.includes(currentUser.id);
+            const isFavorited = favorites.includes(post.id);
+
+            // 图片网格（保持原始样式）
+            let imagesHtml = '';
+            if (post.images.length === 1) {
+                imagesHtml = `<img class="w-full h-56 object-cover rounded-2xl mb-4" src="${post.images[0]}" />`;
+            } else if (post.images.length >= 2) {
+                imagesHtml = `<div class="grid grid-cols-2 gap-2 mb-4">
+                    <img class="w-full h-40 object-cover rounded-2xl" src="${post.images[0]}" />
+                    <img class="w-full h-40 object-cover rounded-2xl" src="${post.images[1]}" />
+                </div>`;
+            }
+
+            return `
+                <div class="bg-white mb-3 p-4" data-post-id="${post.id}">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center">
+                            <img alt="User Avatar" class="w-10 h-10 rounded-full object-cover" src="${post.avatar}" />
+                            <div class="ml-3">
+                                <h4 class="font-bold text-slate-800">${post.userName}</h4>
+                                <p class="text-xs text-slate-400">${post.time} · ${post.location}</p>
+                            </div>
+                        </div>
+                        <button class="follow-btn px-4 py-1 border border-slate-200 rounded-full text-sm font-medium ${isFollowed ? 'bg-slate-800 text-white' : ''}" data-userid="${post.userId}">
+                            ${isFollowed ? '已关注' : '关注'}
+                        </button>
+                    </div>
+                    <p class="text-lg text-slate-700 leading-relaxed mb-4">${post.content}</p>
+                    ${imagesHtml}
+                    <div class="flex items-center justify-between text-slate-500 pt-2">
+                        <div class="flex space-x-6">
+                            <div class="flex items-center space-x-1 like-btn" data-postid="${post.id}">
+                                <iconify-icon icon="${isLiked ? 'solar:heart-bold' : 'solar:heart-linear'}" width="24" class="${isLiked ? 'text-red-500' : ''}"></iconify-icon>
+                                <span class="text-sm">${post.likes}</span>
+                            </div>
+                            <div class="flex items-center space-x-1 comment-btn">
+                                <iconify-icon icon="solar:chat-round-dots-linear" width="24"></iconify-icon>
+                                <span class="text-sm">28</span>
+                            </div>
+                            <div class="flex items-center space-x-1 fav-btn" data-postid="${post.id}">
+                                <iconify-icon icon="${isFavorited ? 'solar:star-bold' : 'solar:star-linear'}" width="24" class="${isFavorited ? 'text-amber-500' : ''}"></iconify-icon>
+                                <span class="text-sm">收藏</span>
+                            </div>
+                        </div>
+                        <iconify-icon icon="solar:share-linear" width="24"></iconify-icon>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        // 绑定关注按钮事件
+        document.querySelectorAll('.follow-btn').forEach(btn => {
+            btn.onclick = (e) => {
+                e.stopPropagation();
+                const targetUserId = btn.dataset.userid;
+                if (follows.includes(targetUserId)) {
+                    follows = follows.filter(id => id !== targetUserId);
+                } else {
+                    follows.push(targetUserId);
+                }
+                saveFollows();
+                renderPosts();  // 重新渲染刷新按钮状态
+            };
+        });
+
+        // 绑定点赞事件
+        document.querySelectorAll('.like-btn').forEach(btn => {
+            btn.onclick = (e) => {
+                e.stopPropagation();
+                const postId = btn.dataset.postid;
+                const post = posts.find(p => p.id === postId);
+                if (!post) return;
+                if (post.likedBy.includes(currentUser.id)) {
+                    post.likedBy = post.likedBy.filter(id => id !== currentUser.id);
+                    post.likes--;
+                } else {
+                    post.likedBy.push(currentUser.id);
+                    post.likes++;
+                }
+                renderPosts();  // 刷新
+            };
+        });
+
+        // 绑定收藏事件
+        document.querySelectorAll('.fav-btn').forEach(btn => {
+            btn.onclick = (e) => {
+                e.stopPropagation();
+                const postId = btn.dataset.postid;
+                if (favorites.includes(postId)) {
+                    favorites = favorites.filter(id => id !== postId);
+                } else {
+                    favorites.push(postId);
+                }
+                saveFavorites();
+                renderPosts();  // 刷新
+            };
+        });
+    }
+
+    renderPosts();
+</script>
+</body>
+</html>
